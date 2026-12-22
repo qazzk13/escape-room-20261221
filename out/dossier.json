@@ -1,0 +1,19 @@
+{
+  "title": "The Brass Study",
+  "genre": "point-and-click escape room",
+  "play": "index.html",
+  "puzzles": [
+    "pull the bookshelf three times to find the torn note",
+    "desk drawer battery powers the lamp, revealing the middle digit",
+    "painting (7), shelf (8 books), rug scratches (3) give code 783",
+    "chalk arrow under the rug points to the key buried in the plant",
+    "keypad first, then select the brass key and click the door"
+  ],
+  "features": [
+    "inventory with item selection",
+    "timer",
+    "staged hints",
+    "keypad UI",
+    "win screen"
+  ]
+}

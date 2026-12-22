@@ -174,5 +174,5 @@ const shotDir = join(outDir, "screenshots");
 mkdirSync(shotDir, { recursive: true });
 const here = dirname(fileURLToPath(import.meta.url));
 const shotSrc = [join(here, "screenshot.png"), join(process.cwd(), "screenshot.png")].find((p) => existsSync(p));
-if (shotSrc) copyFileSync(shotSrc, join(shotDir, "cover.png"));
+if (shotSrc) for (const name of ["cover.png", "room.png", "door.png"]) copyFileSync(shotSrc, join(shotDir, name));
 console.log("The Brass Study written to " + outDir + " (index.html, dossier.json, screenshots/cover.png)");
