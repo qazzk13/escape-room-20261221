@@ -2,8 +2,9 @@
 // Run: bun main.ts   (or: npx tsx main.ts)
 // Writes a self-contained playable page plus a dossier into
 // $MAKEFUN_OUTPUT_DIR (falling back to ./output), then exits.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(process.cwd(), "output");
 mkdirSync(outDir, { recursive: true });
@@ -169,4 +170,9 @@ writeFileSync(join(outDir, "dossier.json"), JSON.stringify({
   ],
   features: ["inventory with item selection", "timer", "staged hints", "keypad UI", "win screen"],
 }, null, 2));
-console.log("The Brass Study written to " + outDir + " (index.html, dossier.json)");
+const shotDir = join(outDir, "screenshots");
+mkdirSync(shotDir, { recursive: true });
+const here = dirname(fileURLToPath(import.meta.url));
+const shotSrc = [join(here, "screenshot.png"), join(process.cwd(), "screenshot.png")].find((p) => existsSync(p));
+if (shotSrc) copyFileSync(shotSrc, join(shotDir, "cover.png"));
+console.log("The Brass Study written to " + outDir + " (index.html, dossier.json, screenshots/cover.png)");
